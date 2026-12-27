@@ -32,6 +32,16 @@ else
     cp -R $SCRIPT_DIR/overrides.d autoproj/
 fi
 
+# osdeps files among the overrides (e.g. definitions for Ubuntu or Ruby
+# releases the package sets do not cover yet): autoproj loads them from the
+# main configuration, after those of the package sets
+for osdeps_file in autoproj/overrides.d/*.osdeps; do
+    if [ -e "$osdeps_file" ]; then
+        echo "Using osdeps overrides: $(basename $osdeps_file)"
+        mv "$osdeps_file" autoproj/
+    fi
+done
+
 if [ -e autoproj/overrides.yml ]; then
     mv autoproj/overrides.yml autoproj/overrides.d/00-overrides.yml
 fi
