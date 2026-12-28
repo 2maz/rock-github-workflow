@@ -4,16 +4,16 @@ jobs:
   unittests:
     strategy:
       matrix:
-        os: ["ubuntu:20.04", "ubuntu:22.04"]
+        os: ["ubuntu:22.04", "ubuntu:24.04"]
         package: ["my/package"]
         seed_config: ["test/ci/autoproj-config.yml"]
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: 2maz/rock-github-workflow
           path: rock-github-workflow

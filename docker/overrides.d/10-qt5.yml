@@ -1,7 +1,11 @@
 # Global overrides which apply to all ci jobs using rock-github-workflow
+#
+# The master branches support Qt5; the feature/qt5 branches are outdated, and
+# rock-core/package_set's feature/qt5 does not define the helpers that
+# rock-package_set master calls (set_cmake_ruby_executable)
 - pkg_set:github:/rock-core/package_set.git:
   tag:
-  branch: feature/qt5
+  branch: master
   commit:
 
 - pkg_set:github:/rock-core/rock-package_set.git:
@@ -11,8 +15,8 @@
 
 - gui/vizkit3d:
   github: rock-core/gui-vizkit3d
-  branch: feature/qt5
+  branch: master
 
 - base/types:
   github: rock-core/base-types
-  branch: feature/qt5
+  branch: master
