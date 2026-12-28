@@ -4,7 +4,7 @@ jobs:
   unittests:
     strategy:
       matrix:
-        os: ["ubuntu:22.04", "ubuntu:24.04"]
+        os: ["ubuntu:22.04", "ubuntu:24.04", "ubuntu:26.04"]
         package: ["my/package"]
         seed_config: ["test/ci/autoproj-config.yml"]
     runs-on: ubuntu-latest
